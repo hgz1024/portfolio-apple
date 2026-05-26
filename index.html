@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI黄老师 — Portfolio</title>
+  <!-- Apple uses system fonts — no CDN needed -->
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: #1d1d1f;
+      background: #ffffff;
+      line-height: 1.47;
+      letter-spacing: -0.374px;
+    }
+
+    /* ===== Typography ===== */
+    h1, h2, h3 { color: inherit; }
+    p { color: rgba(0,0,0,0.8); }
+    a { color: #0066cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ===== Container ===== */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Navigation (Apple-style glass) ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 48px;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .nav-logo {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.224px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      color: #ffffff;
+      letter-spacing: -0.12px;
+      text-decoration: none;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; text-decoration: none; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 14px;
+      background: #0071e3;
+      color: #ffffff !important;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 1 !important;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85 !important; text-decoration: none; }
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== Section Alternation ===== */
+    .section-dark {
+      background: #000000;
+      color: #ffffff;
+    }
+    .section-dark p { color: #ffffff; }
+    .section-dark .section-subtitle { color: rgba(255,255,255,0.8); }
+    .section-light {
+      background: #f5f5f7;
+      color: #1d1d1f;
+    }
+
+    /* ===== Section Common ===== */
+    section { padding: 100px 0; }
+    .section-title {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: normal;
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.19;
+      letter-spacing: 0.231px;
+      color: rgba(0,0,0,0.8);
+      max-width: 580px;
+    }
+    .section-dark .section-title { color: #ffffff; }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: 140px 0 100px;
+      text-align: center;
+      background: #000000;
+      color: #ffffff;
+    }
+    .hero-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 28px;
+      box-shadow: rgba(255,255,255,0.15) 0px 0px 0px 1px;
+    }
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.28px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .hero .tagline {
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.19;
+      letter-spacing: 0.231px;
+      color: rgba(255,255,255,0.8);
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 15px;
+      background: #0071e3;
+      color: #ffffff;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 400;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; text-decoration: none; }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 18px;
+      background: transparent;
+      color: #2997ff;
+      border-radius: 980px;
+      border: 1px solid #2997ff;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-pill:hover { background: rgba(41,151,255,0.1); text-decoration: none; }
+
+    /* ===== About ===== */
+    #about .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .about-text h2.section-title { margin-bottom: 16px; }
+    .about-text p {
+      font-size: 17px;
+      line-height: 1.47;
+      letter-spacing: -0.374px;
+      color: rgba(0,0,0,0.8);
+      margin-bottom: 14px;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .stat-card {
+      text-align: center;
+      padding: 28px 16px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: rgba(0,0,0,0.22) 3px 5px 30px 0px;
+    }
+    .stat-number {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: normal;
+      color: #1d1d1f;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: rgba(0,0,0,0.48);
+      margin-top: 4px;
+      letter-spacing: -0.224px;
+    }
+
+    /* ===== Skills (dark section) ===== */
+    #skills {
+      text-align: center;
+    }
+    #skills .section-subtitle { margin: 0 auto 48px; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .skill-card {
+      padding: 24px 16px;
+      background: #272729;
+      border-radius: 8px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .skill-card:hover { transform: translateY(-3px); }
+    .skill-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .skill-card h4 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: -0.374px;
+    }
+    .skill-card p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: -0.224px;
+    }
+
+    /* ===== Projects (light) ===== */
+    #projects {
+      text-align: center;
+    }
+    #projects .section-subtitle { margin: 0 auto 48px; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .project-card {
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: rgba(0,0,0,0.22) 3px 5px 30px 0px;
+      transition: transform 0.3s;
+    }
+    .project-card:hover { transform: translateY(-4px); }
+    .project-thumb {
+      height: 180px;
+      background: #f5f5f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+    .project-body { padding: 24px; }
+    .project-body h3 {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.19;
+      letter-spacing: 0.231px;
+      margin-bottom: 8px;
+      color: #1d1d1f;
+    }
+    .project-body p {
+      font-size: 14px;
+      color: rgba(0,0,0,0.8);
+      line-height: 1.47;
+      letter-spacing: -0.224px;
+      margin-bottom: 14px;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .project-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      background: #f5f5f7;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(0,0,0,0.8);
+      letter-spacing: -0.12px;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      color: #0066cc;
+      letter-spacing: -0.224px;
+      margin-top: 12px;
+    }
+    .project-link:hover { text-decoration: underline; }
+    .project-link::after { content: " ›"; }
+
+    /* ===== Contact (dark) ===== */
+    #contact {
+      text-align: center;
+    }
+    #contact .section-subtitle { margin: 0 auto 36px; }
+    .contact-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 980px;
+      border: 1px solid #2997ff;
+      color: #2997ff;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .contact-link:hover { background: rgba(41,151,255,0.12); text-decoration: none; }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      background: #f5f5f7;
+    }
+    footer p {
+      font-size: 12px;
+      color: rgba(0,0,0,0.48);
+      letter-spacing: -0.12px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 834px) {
+      #about .container { grid-template-columns: 1fr; gap: 40px; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); max-width: 500px; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 100px 0 72px; }
+      .hero h1 { font-size: 40px; letter-spacing: normal; }
+      .hero .tagline { font-size: 19px; }
+      .section-title { font-size: 32px; }
+      .section-subtitle { font-size: 19px; }
+      section { padding: 72px 0; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 48px;
+        left: 0;
+        right: 0;
+        background: rgba(0,0,0,0.92);
+        backdrop-filter: saturate(180%) blur(20px);
+        padding: 20px 24px;
+        gap: 14px;
+      }
+      .nav-toggle { display: flex; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 32px; }
+      .about-stats { grid-template-columns: 1fr; }
+      .stat-number { font-size: 32px; }
+      .container { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation (Apple Glass) ===== -->
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-logo">AI黄老师</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">关于</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="#contact" class="nav-cta">联系</a>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero — Dark ===== -->
+  <section class="hero">
+    <div class="container">
+      <img
+        class="hero-avatar"
+        src="https://ui-avatars.com/api/?name=AI黄老师&size=160&background=0071e3&color=fff&bold=true"
+        alt="AI黄老师"
+      />
+      <h1>全栈开发者 · AI 探索者</h1>
+      <p class="tagline">
+        用代码解决问题，用设计传递价值。
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">查看项目</a>
+        <a href="#about" class="btn-pill">了解更多 ›</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About — Light ===== -->
+  <section id="about" class="section-light">
+    <div class="container">
+      <div class="about-text">
+        <h2 class="section-title">用代码构建<br/>更好的世界</h2>
+        <p>
+          我是一名全栈开发者，拥有 5 年 Web 开发经验。从最初的前端切图，
+          到如今独立架构完整产品，我一直相信：好的技术方案应该简洁、优雅、可维护。
+        </p>
+        <p>
+          工作之余，我喜欢探索 AI 前沿技术，参与开源项目，
+          以及在技术社区分享自己的实践经验。目前专注于 AI 应用的工程落地与性能优化。
+        </p>
+        <p>
+          我相信最好的代码是那些最终不需要被阅读的代码——清晰的结构、
+          合理的抽象、充分的注释，让协作变得顺畅，让产品走得更远。
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">年经验</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">完成项目</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">12+</div>
+          <div class="stat-label">开源贡献</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100+</div>
+          <div class="stat-label">技术文章</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Skills — Dark ===== -->
+  <section id="skills" class="section-dark">
+    <div class="container">
+      <h2 class="section-title">我的核心技能</h2>
+      <p class="section-subtitle">持续学习，保持更新。</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">🐍</div>
+          <h4>Python</h4>
+          <p>AI 开发首选语言</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🔗</div>
+          <h4>LangChain</h4>
+          <p>LLM 应用编排框架</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🔥</div>
+          <h4>PyTorch</h4>
+          <p>深度学习训练与推理</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🧠</div>
+          <h4>TensorFlow</h4>
+          <p>生产级 ML 部署</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🗄️</div>
+          <h4>向量数据库</h4>
+          <p>Pinecone / Milvus</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🐳</div>
+          <h4>Docker</h4>
+          <p>容器化 · 部署</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">⚡</div>
+          <h4>FastAPI</h4>
+          <p>高性能 API 服务</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🤗</div>
+          <h4>Hugging Face</h4>
+          <p>Transformers · 模型</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Projects — Light ===== -->
+  <section id="projects" class="section-light">
+    <div class="container">
+      <h2 class="section-title">精选项目</h2>
+      <p class="section-subtitle">每个项目都是一次完整的从构思到落地的旅程。</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-thumb">🤖</div>
+          <div class="project-body">
+            <h3>AI Chatbot</h3>
+            <p>
+              基于大语言模型的智能对话助手，支持多轮对话、知识库检索与
+              上下文记忆。集成 RAG 架构实现精准问答。
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">LangChain</span>
+              <span class="project-tag">FastAPI</span>
+              <span class="project-tag">OpenAI API</span>
+              <span class="project-tag">Pinecone</span>
+              <span class="project-tag">Redis</span>
+            </div>
+            <a href="#" class="project-link">了解更多</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb">🎯</div>
+          <div class="project-body">
+            <h3>智能推荐引擎</h3>
+            <p>
+              电商场景下的实时 AI 推荐系统，基于用户行为序列建模，
+              实现个性化商品推荐，提升转化率 32%。
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">PyTorch</span>
+              <span class="project-tag">Feast</span>
+              <span class="project-tag">Kafka</span>
+              <span class="project-tag">Milvus</span>
+              <span class="project-tag">FastAPI</span>
+            </div>
+            <a href="#" class="project-link">了解更多</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb">📊</div>
+          <div class="project-body">
+            <h3>AI 数据洞察仪表盘</h3>
+            <p>
+              自然语言驱动的自动化分析平台，用户用中文提问即可
+              获得洞察报告、可视化图表与自动生成的分析结论。
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Streamlit</span>
+              <span class="project-tag">LlamaIndex</span>
+              <span class="project-tag">ClickHouse</span>
+              <span class="project-tag">Hugging Face</span>
+              <span class="project-tag">Docker</span>
+            </div>
+            <a href="#" class="project-link">了解更多</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact — Dark ===== -->
+  <section id="contact" class="section-dark">
+    <div class="container">
+      <h2 class="section-title">保持联系</h2>
+      <p class="section-subtitle">
+        技术交流、项目合作，或只是想打个招呼，都欢迎联系我。
+      </p>
+      <div class="contact-links">
+        <a href="mailto:hello@johndoe.dev" class="contact-link">✉️ 邮箱</a>
+        <a href="https://github.com" target="_blank" class="contact-link">🐙 GitHub</a>
+        <a href="https://twitter.com" target="_blank" class="contact-link">🐦 Twitter</a>
+        <a href="https://linkedin.com" target="_blank" class="contact-link">💼 LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 AI黄老师. Designed with Hermes Agent.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Mobile Nav Toggle ===== -->
+  <script>
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
